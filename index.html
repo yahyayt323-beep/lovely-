@@ -1,869 +1,362 @@
-
 <!DOCTYPE html>
 <html lang="fr">
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="theme-color" content="#ec4899">
-<title>Lovely ❤️ - Rencontres</title>
-
+<title>LOVELY ❤️ - Rencontres</title>
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
-
 <style>
-:root{
---pink:#ec4899;
---dark:#db2777;
---bg:#fff3f8;
---text:#342330;
---muted:#806b79;
---border:#f1dce7;
-}
-*{box-sizing:border-box}
-body{
-margin:0;
-font-family:Arial,sans-serif;
-color:var(--text);
-background:linear-gradient(135deg,#fff7fb,#ffe4ef);
-}
-button,input,textarea{font:inherit}
-button{
-border:0;border-radius:11px;padding:12px 15px;
-font-weight:bold;cursor:pointer;
-}
-button:disabled{opacity:.6;cursor:not-allowed}
-.hidden{display:none!important}
-.primary{background:var(--pink);color:white}
-.secondary{background:#fff0f6;color:var(--dark)}
-header{
-background:white;border-bottom:1px solid var(--border);
-padding:18px 16px;
-}
-.header-inner{
-max-width:1100px;margin:auto;display:flex;
-justify-content:space-between;align-items:center;gap:10px;
-}
-.logo{font-size:28px;font-weight:900;color:var(--pink)}
-.tagline{color:var(--muted);margin-top:5px}
-.account{display:flex;align-items:center;gap:8px}
-.account img{
-width:38px;height:38px;object-fit:cover;border-radius:50%;
-}
-#notice{
-max-width:1000px;margin:15px auto;padding:13px;
-border-radius:12px;line-height:1.5;
-}
-.success{background:#e9f9ef;color:#17683a}
-.error{background:#fff0f0;color:#a21b32}
-.info{background:#eff6ff;color:#1d4e89}
-.card{
-background:white;border:1px solid var(--border);
-border-radius:22px;padding:22px;
-box-shadow:0 10px 35px #b82b6810;margin-bottom:18px;
-}
-.auth{max-width:500px;margin:28px auto}
-main{
-max-width:1100px;margin:20px auto;padding:0 12px;
-min-width:0;
-}
-h1,h2{text-align:center}
-.subtitle{text-align:center;color:var(--muted);line-height:1.6}
-label{display:block;margin:15px 0 7px;font-weight:bold}
-input,textarea{
-width:100%;padding:13px;border:1px solid var(--border);
-border-radius:11px;background:#fffafd;color:var(--text);
-}
-textarea{min-height:90px}
-.full{width:100%;margin-top:16px}
-.switch{text-align:center;margin-top:16px;color:var(--muted)}
-.switch button{background:transparent;color:var(--dark)}
-.layout{
-max-width:1100px;margin:20px auto;padding:0 12px;
-display:grid;grid-template-columns:180px minmax(0,1fr);gap:18px;
-}
-.sidebar{
-background:white;border:1px solid var(--border);
-border-radius:16px;padding:10px;height:max-content;
-}
-.navbtn{
-display:block;width:100%;text-align:left;
-background:transparent;margin:3px 0;color:var(--text);
-}
-.navbtn.active{background:var(--pink);color:white}
-.hero{
-background:linear-gradient(110deg,#ec3290,#f785bd);
-color:white;padding:22px;border-radius:16px;margin-bottom:18px;
-}
-.hero h1{margin-top:0;font-size:23px}
-.filters{display:flex;gap:8px;flex-wrap:wrap;margin:15px 0}
-.filter{
-background:white;border:1px solid var(--border);
-border-radius:25px;
-}
-.filter.active{background:var(--pink);color:white}
-.profiles{
-display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:13px;
-}
-.person{
-background:white;border:1px solid var(--border);
-border-radius:15px;overflow:hidden;min-width:0;
-}
-.person>img{
-width:100%;height:210px;object-fit:cover;
-display:block;background:#fce7f3;
-}
-.person-info{padding:12px}
-.person h3{margin:0 0 7px;font-size:17px}
-.meta,.hint{font-size:12px;color:var(--muted);line-height:1.5}
-.actions{display:flex;justify-content:center;gap:12px;margin-top:10px}
-.round{
-width:42px;height:42px;border-radius:50%;padding:0;
-font-size:22px;background:#f5edf3;color:#70596b;
-}
-.round.like{background:var(--pink);color:white}
-.round.liked{background:#be185d}
-.avatar{
-display:block;width:112px;height:112px;border-radius:50%;
-object-fit:cover;margin:18px auto;border:4px solid #ffe0ed;
-}
-.chat-layout{
-display:grid;grid-template-columns:180px minmax(0,1fr);
-border:1px solid var(--border);border-radius:15px;
-overflow:hidden;min-height:340px;
-}
-.chat-list{
-background:#fff8fc;border-right:1px solid var(--border);padding:8px;
-}
-.chat-user{padding:12px 7px;cursor:pointer;border-radius:10px}
-.chat-user.active,.chat-user:hover{background:#ffe5f0}
-.chat-window{display:flex;flex-direction:column;min-width:0}
-.chat-head{padding:12px;border-bottom:1px solid var(--border)}
-.chat-messages{
-height:250px;overflow:auto;padding:12px;
-display:flex;flex-direction:column;gap:9px;
-}
-.bubble{
-padding:10px 12px;border-radius:14px;max-width:85%;
-background:#f6edf3;align-self:flex-start;overflow-wrap:anywhere;
-}
-.bubble.mine{background:var(--pink);color:white;align-self:flex-end}
-.message-form{
-display:flex;gap:7px;padding:10px;border-top:1px solid var(--border);
-}
-.message-form input{min-width:0}
+:root{--pink:#ec4899;--dark:#db2777;--bg:#fff3f8;--text:#342330;--muted:#806b79;--border:#f1dce7}
+*{box-sizing:border-box}body{margin:0;font-family:Arial,sans-serif;color:var(--text);background:linear-gradient(135deg,#fff7fb,#ffe4ef)}
+button,input,textarea,select{font:inherit}button{border:0;border-radius:11px;padding:12px 15px;font-weight:bold;cursor:pointer}button:disabled{opacity:.6;cursor:not-allowed}
+.hidden{display:none!important}.primary{background:var(--pink);color:white}.secondary{background:#fff0f6;color:var(--dark)}
+header{background:white;border-bottom:1px solid var(--border);padding:16px}
+.header-inner{max-width:1150px;margin:auto;display:flex;justify-content:space-between;align-items:center;gap:10px}
+.logo{font-size:28px;font-weight:900;color:var(--pink)}.tagline{color:var(--muted);margin-top:5px}.account{display:flex;align-items:center;gap:8px}
+.account img{width:40px;height:40px;object-fit:cover;border-radius:50%}
+#notice{max-width:1000px;margin:14px auto;padding:13px;border-radius:12px;line-height:1.5}
+.success{background:#e9f9ef;color:#17683a}.error{background:#fff0f0;color:#a21b32}.info{background:#eff6ff;color:#1d4e89}
+.card{background:white;border:1px solid var(--border);border-radius:22px;padding:22px;box-shadow:0 10px 35px #b82b6810;margin-bottom:18px}
+.auth{max-width:500px;margin:28px auto}main{max-width:1100px;margin:20px auto;padding:0 12px;min-width:0}
+h1,h2{text-align:center}label{display:block;margin:14px 0 7px;font-weight:bold}
+input,textarea,select{width:100%;padding:12px;border:1px solid var(--border);border-radius:11px;background:#fffafd;color:var(--text)}
+textarea{min-height:90px}.full{width:100%;margin-top:16px}.subtitle{text-align:center;color:var(--muted);line-height:1.6}
+.switch{text-align:center;margin-top:16px;color:var(--muted)}.switch button{background:transparent;color:var(--dark)}
+.layout{max-width:1150px;margin:20px auto;padding:0 12px;display:grid;grid-template-columns:180px minmax(0,1fr);gap:18px}
+.sidebar{background:white;border:1px solid var(--border);border-radius:16px;padding:10px;height:max-content}
+.navbtn{display:block;width:100%;text-align:left;background:transparent;margin:3px 0;color:var(--text)}
+.navbtn.active{background:var(--pink);color:white}.hero{background:linear-gradient(110deg,#ec3290,#f785bd);color:white;padding:22px;border-radius:16px;margin-bottom:18px}
+.hero h1{margin-top:0;font-size:23px}.filters{display:flex;gap:8px;flex-wrap:wrap;margin:15px 0}
+.filter{background:white;border:1px solid var(--border);border-radius:25px}.filter.active{background:var(--pink);color:white}
+.profiles{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:13px}.person{background:white;border:1px solid var(--border);border-radius:15px;overflow:hidden;min-width:0}
+.person>img{width:100%;height:210px;object-fit:cover;display:block;background:#fce7f3}.person-info{padding:12px}
+.person h3{margin:0 0 7px;font-size:17px}.meta,.hint{font-size:12px;color:var(--muted);line-height:1.5}
+.actions{display:flex;justify-content:center;gap:12px;margin-top:10px}.round{width:42px;height:42px;border-radius:50%;padding:0;font-size:22px;background:#f5edf3;color:#70596b}
+.round.like{background:var(--pink);color:white}.round.liked{background:#be185d}.avatar{display:block;width:112px;height:112px;border-radius:50%;object-fit:cover;margin:18px auto;border:4px solid #ffe0ed}
+.chat-layout{display:grid;grid-template-columns:190px minmax(0,1fr);border:1px solid var(--border);border-radius:15px;overflow:hidden;min-height:360px;background:white}
+.chat-list{background:#fff8fc;border-right:1px solid var(--border);padding:8px}.chat-user{padding:12px 7px;cursor:pointer;border-radius:10px;overflow-wrap:anywhere}
+.chat-user.active,.chat-user:hover{background:#ffe5f0}.chat-window{display:flex;flex-direction:column;min-width:0}
+.chat-head{padding:12px;border-bottom:1px solid var(--border)}.chat-messages{height:270px;overflow:auto;padding:12px;display:flex;flex-direction:column;gap:9px}
+.bubble{padding:10px 12px;border-radius:14px;max-width:85%;background:#f6edf3;align-self:flex-start;overflow-wrap:anywhere;white-space:pre-wrap}
+.bubble.mine{background:var(--pink);color:white;align-self:flex-end}.message-form{display:flex;gap:7px;padding:10px;border-top:1px solid var(--border)}
+.message-form input{min-width:0}.message-form button{flex-shrink:0}
+.toolbar{display:flex;gap:8px;flex-wrap:wrap;align-items:center}.toolbar>*{flex:1;min-width:120px}
+.badge{display:inline-block;padding:4px 8px;border-radius:20px;background:#fff0f6;color:#be185d;font-size:12px}
+.empty{padding:20px;background:white;border:1px dashed var(--border);border-radius:14px;color:var(--muted);text-align:center}
 footer{text-align:center;padding:25px;color:var(--muted);font-size:12px}
-@media(max-width:800px){
-.layout{grid-template-columns:1fr}
-.sidebar{display:flex;overflow-x:auto;gap:4px}
-.navbtn{white-space:nowrap;width:auto}
-.profiles{grid-template-columns:repeat(2,minmax(0,1fr))}
-.person>img{height:180px}
-}
-@media(max-width:420px){
-.logo{font-size:23px}
-.account #headerName{display:none}
-.card{padding:16px}
-.profiles{gap:8px}
-.person>img{height:150px}
-.person-info{padding:9px}
-.chat-layout{grid-template-columns:105px minmax(0,1fr)}
-}
+@media(max-width:800px){.layout{grid-template-columns:1fr}.sidebar{display:flex;overflow-x:auto;gap:4px}.navbtn{white-space:nowrap;width:auto}.profiles{grid-template-columns:repeat(2,minmax(0,1fr))}.person>img{height:180px}}
+@media(max-width:420px){.logo{font-size:23px}.account #headerName{display:none}.card{padding:16px}.profiles{gap:8px}.person>img{height:150px}.person-info{padding:9px}.chat-layout{grid-template-columns:110px minmax(0,1fr)}}
 </style>
 </head>
-
 <body>
-
-<header>
-<div class="header-inner">
-<div>
-<div class="logo">♡ LOVELY 💗</div>
-<div class="tagline">Faites de belles rencontres</div>
-</div>
-<div class="account">
-<img id="headerAvatar"
-src="https://placehold.co/100x100/fce7f3/be185d?text=L" alt="">
-<span id="headerName">Bienvenue</span>
-<button id="logout" class="secondary hidden">Déconnexion</button>
-</div>
-</div>
-</header>
-
+<header><div class="header-inner">
+  <div><div class="logo">♡ LOVELY 💗</div><div class="tagline">Faites de belles rencontres</div></div>
+  <div class="account"><img id="headerAvatar" src="https://placehold.co/100x100/fce7f3/be185d?text=L" alt="Avatar"><span id="headerName">Bienvenue</span><button id="logout" class="secondary hidden">Déconnexion</button></div>
+</div></header>
 <div id="notice" class="hidden" role="status"></div>
 
 <section id="authCard" class="card auth">
-<h1 id="authTitle">Créer un compte</h1>
-<p id="authSubtitle" class="subtitle">
-Rejoignez Lovely et créez votre profil.
-</p>
-
-<form id="authForm">
-<div id="signupFields">
-<label for="name">Prénom</label>
-<input id="name" maxlength="60" autocomplete="given-name" required>
-
-<label for="age">Âge (18 ans minimum)</label>
-<input id="age" type="number" min="18" max="100" required>
-</div>
-
-<label for="email">Adresse e-mail</label>
-<input id="email" type="email" autocomplete="email" required>
-
-<label for="password">Mot de passe</label>
-<input id="password" type="password" minlength="6" required>
-
-<button id="authSubmit" class="primary full" type="submit">
-Créer mon compte
-</button>
-</form>
-
-<div class="switch">
-<span id="switchText">Vous avez déjà un compte ?</span>
-<button id="switchMode" type="button">Se connecter</button>
-<br>
-<button id="forgot" type="button">Mot de passe oublié ?</button>
-</div>
+  <h1 id="authTitle">Créer un compte</h1><p id="authSubtitle" class="subtitle">Rejoignez Lovely et créez votre profil.</p>
+  <form id="authForm">
+    <div id="signupFields">
+      <label for="name">Prénom</label><input id="name" maxlength="60" autocomplete="given-name" required>
+      <label for="age">Âge (18 ans minimum)</label><input id="age" type="number" min="18" max="100" required>
+    </div>
+    <label for="email">Adresse e-mail</label><input id="email" type="email" autocomplete="email" required>
+    <label for="password">Mot de passe</label><input id="password" type="password" minlength="8" required>
+    <button id="authSubmit" class="primary full" type="submit">Créer mon compte</button>
+  </form>
+  <div class="switch"><span id="switchText">Vous avez déjà un compte ?</span><button id="switchMode" type="button">Se connecter</button><br><button id="forgot" type="button">Mot de passe oublié ?</button></div>
 </section>
 
 <div id="app" class="layout hidden">
-
 <nav class="sidebar">
-<button class="navbtn active" data-view="discover">⌂ Découvrir</button>
-<button class="navbtn" data-view="likes">♥ Mes likes</button>
-<button class="navbtn" data-view="messages">💬 Messages</button>
-<button class="navbtn" data-view="profile">♙ Mon profil</button>
+  <button class="navbtn active" data-view="discover">⌂ Découvrir</button>
+  <button class="navbtn" data-view="likes">♥ Mes likes</button>
+  <button class="navbtn" data-view="matches">💕 Matchs</button>
+  <button class="navbtn" data-view="messages">💬 Messages</button>
+  <button class="navbtn" data-view="notifications">🔔 Notifications <span id="notifCount" class="badge">0</span></button>
+  <button class="navbtn" data-view="profile">♙ Mon profil</button>
 </nav>
-
 <main>
-
 <section id="discoverView">
-<div class="hero">
-<h1>Faites de belles rencontres 💗</h1>
-<p>Découvrez des profils et envoyez un like.</p>
-</div>
-
-<div class="filters">
-<button class="filter active" data-filter="Tous">Tous</button>
-<button class="filter" data-filter="Femmes">Femmes</button>
-<button class="filter" data-filter="Hommes">Hommes</button>
-</div>
-
-<p class="hint">
-Profils de démonstration : ils ne représentent pas des membres réels.
-</p>
-
-<div id="profiles" class="profiles"></div>
+  <div class="hero"><h1>Faites de belles rencontres 💗</h1><p>Découvrez des profils et envoyez un like.</p></div>
+  <div class="toolbar">
+    <select id="cityFilter"><option value="">Toutes les villes</option></select>
+    <input id="minAge" type="number" min="18" max="100" placeholder="Âge minimum">
+    <input id="maxAge" type="number" min="18" max="100" placeholder="Âge maximum">
+  </div>
+  <div class="filters"><button class="filter active" data-filter="Tous">Tous</button><button class="filter" data-filter="Femmes">Femmes</button><button class="filter" data-filter="Hommes">Hommes</button></div>
+  <p class="hint">Les profils affichés sont ceux des membres inscrits sur Lovely.</p><div id="profiles" class="profiles"></div>
 </section>
-
-<section id="likesView" class="hidden">
-<div class="hero">
-<h1>Mes likes ♥</h1>
-<p>Les profils que vous avez aimés.</p>
-</div>
-<div id="likeProfiles" class="profiles"></div>
+<section id="likesView" class="hidden"><div class="hero"><h1>Mes likes ♥</h1><p>Les profils que vous avez aimés.</p></div><div id="likeProfiles" class="profiles"></div></section>
+<section id="matchesView" class="hidden"><div class="hero"><h1>Mes Matchs 💕</h1><p>Quand deux membres se likent, c'est un Match !</p></div><div id="matchProfiles" class="profiles"></div></section>
+<section id="messagesView" class="hidden"><div class="hero"><h1>Mes messages 💬</h1><p>Discutez avec vos Matchs.</p></div>
+  <div class="chat-layout"><div id="chatList" class="chat-list"></div><div class="chat-window"><div class="chat-head"><strong id="chatTitle">Choisissez une conversation</strong></div><div id="chatMessages" class="chat-messages"></div><form id="messageForm" class="message-form"><input id="messageInput" maxlength="1000" placeholder="Écrivez un message..." autocomplete="off"><button class="primary" type="submit">➤</button></form></div></div>
 </section>
-
-<section id="messagesView" class="hidden">
-<div class="hero">
-<h1>Mes messages 💬</h1>
-<p>Interface de conversation Lovely.</p>
-</div>
-
-<p class="hint">
-Messages de démonstration uniquement. Ils ne sont pas envoyés à d'autres membres.
-</p>
-
-<div class="chat-layout">
-<div id="chatList" class="chat-list"></div>
-<div class="chat-window">
-<div class="chat-head">
-<strong id="chatTitle">Choisissez une conversation</strong>
-</div>
-<div id="chatMessages" class="chat-messages"></div>
-<form id="messageForm" class="message-form">
-<input id="messageInput" maxlength="500"
-placeholder="Écrivez un message..." autocomplete="off">
-<button class="primary" type="submit">➤</button>
-</form>
-</div>
-</div>
-</section>
-
-<section id="profileView" class="hidden">
-<div class="card">
-
-<div style="display:flex;justify-content:space-between;gap:8px;flex-wrap:wrap">
-<strong id="signedInEmail"></strong>
-<button id="profileLogout" class="secondary" type="button">
-Déconnexion
-</button>
-</div>
-
-<h2>Mon profil Lovely</h2>
-<p class="subtitle">Complétez votre profil.</p>
-
-<img id="avatarPreview" class="avatar"
-src="https://placehold.co/240x240/fce7f3/be185d?text=Lovely"
-alt="Photo de profil">
-
-<form id="profileForm">
-<label for="profileName">Prénom</label>
-<input id="profileName" maxlength="60" required>
-
-<label for="profileAge">Âge (18 ans minimum)</label>
-<input id="profileAge" type="number" min="18" max="100" required>
-
-<label for="bio">À propos de moi</label>
-<textarea id="bio" maxlength="500"
-placeholder="Parlez un peu de vous..."></textarea>
-
-<label for="avatarFile">Photo de profil</label>
-<input id="avatarFile" type="file"
-accept="image/jpeg,image/png,image/webp">
-
-<p class="hint">JPG, PNG ou WebP. Maximum 3 Mo.</p>
-
-<button id="saveProfile" class="primary full" type="submit">
-Enregistrer mon profil
-</button>
-</form>
-</div>
-</section>
-
-</main>
-</div>
-
+<section id="notificationsView" class="hidden"><div class="hero"><h1>Notifications 🔔</h1><p>Vos dernières activités sur Lovely.</p></div><div id="notificationList"></div></section>
+<section id="profileView" class="hidden"><div class="card">
+  <div style="display:flex;justify-content:space-between;gap:8px;flex-wrap:wrap"><strong id="signedInEmail"></strong><button id="profileLogout" class="secondary" type="button">Déconnexion</button></div>
+  <h2>Mon profil Lovely</h2><p class="subtitle">Complétez votre profil pour faire de belles rencontres.</p>
+  <img id="avatarPreview" class="avatar" src="https://placehold.co/240x240/fce7f3/be185d?text=Lovely" alt="Photo de profil">
+  <form id="profileForm">
+    <label for="profileName">Prénom</label><input id="profileName" maxlength="60" required>
+    <label for="profileAge">Âge (18 ans minimum)</label><input id="profileAge" type="number" min="18" max="100" required>
+    <label for="profileCity">Ville</label><input id="profileCity" maxlength="80" placeholder="Casablanca">
+    <label for="profileGender">Je suis</label><select id="profileGender"><option value="">Choisir</option><option value="Femmes">Une femme</option><option value="Hommes">Un homme</option><option value="Autre">Autre / préfère ne pas préciser</option></select>
+    <label for="bio">À propos de moi</label><textarea id="bio" maxlength="500" placeholder="Parlez un peu de vous..."></textarea>
+    <label for="avatarFile">Photo de profil</label><input id="avatarFile" type="file" accept="image/jpeg,image/png,image/webp">
+    <p class="hint">JPG, PNG ou WebP. Maximum 3 Mo.</p>
+    <button id="saveProfile" class="primary full" type="submit">Enregistrer mon profil</button>
+  </form>
+</div></section>
+</main></div>
 <footer>LOVELY © 2026 · Respect, sécurité et belles rencontres</footer>
 
 <script>
 "use strict";
-
-/* 1. Configuration */
-
-const SUPABASE_URL =
-"https://tmarzbmxteddwzliluba.supabase.co";
-
-const SUPABASE_KEY =
-"sb_publishable_C6a8W0g77SAW-M9TNZLeWA_8_N71VT-";
-
-const DEFAULT_AVATAR =
-"https://placehold.co/240x240/fce7f3/be185d?text=Lovely";
-
+const SUPABASE_URL = "https://tmarzbmxteddwzliluba.supabase.co";
+const SUPABASE_KEY = "sb_publishable_C6a8W0g77SAW-M9TNZLeWA_8_N71VT-";
+const AVATAR_BUCKET = "avatars";
+const DEFAULT_AVATAR = "https://placehold.co/240x240/fce7f3/be185d?text=Lovely";
+const db = window.supabase.createClient(SUPABASE_URL, SUPABASE_KEY);
 const $ = id => document.getElementById(id);
+let mode="signup", currentUser=null, myProfile=null, people=[], likes=[], matches=[];
+let selectedChat=null, activeFilter="Tous", messageChannel=null, notificationChannel=null;
 
-const db = window.supabase.createClient(
-SUPABASE_URL,
-SUPABASE_KEY
-);
-
-let mode = "signup";
-let currentUser = null;
-let currentAvatar = null;
-let selectedChat = "sara";
-let filter = "Tous";
-
-let likedIds = new Set();
-let passedIds = new Set();
-
-let chats = {
-sara:[{text:"Salut ! Ça va ? 😊",mine:false}],
-lina:[{text:"Ravie de faire ta connaissance !",mine:false}],
-imane:[{text:"Tu aimes le cinéma ?",mine:false}]
-};
-
-/* 2. Demo profiles */
-
-const people = [
-{
-id:"sara",name:"Sara",age:22,city:"Casablanca",
-gender:"Femmes",
-bio:"J'aime voyager et découvrir de nouveaux endroits.",
-img:"https://images.unsplash.com/photo-1534528741775-53994a69daeb?auto=format&fit=crop&w=600&q=80"
-},
-{
-id:"lina",name:"Lina",age:24,city:"Rabat",
-gender:"Femmes",
-bio:"Sport, musique et café entre amis.",
-img:"https://images.unsplash.com/photo-1524504388940-b1c1722653e1?auto=format&fit=crop&w=600&q=80"
-},
-{
-id:"imane",name:"Imane",age:20,city:"Marrakech",
-gender:"Femmes",
-bio:"Lecture, cinéma et belles discussions.",
-img:"https://images.unsplash.com/photo-1529139574466-a303027c1d8b?auto=format&fit=crop&w=600&q=80"
-},
-{
-id:"omar",name:"Omar",age:26,city:"Agadir",
-gender:"Hommes",
-bio:"Sport et aventure.",
-img:"https://images.unsplash.com/photo-1500648767791-00dcc994a43e?auto=format&fit=crop&w=600&q=80"
-},
-{
-id:"nour",name:"Nour",age:23,city:"Fès",
-gender:"Femmes",
-bio:"Art, études et voyages.",
-img:"https://images.unsplash.com/photo-1517841905240-472988babdf9?auto=format&fit=crop&w=600&q=80"
-},
-{
-id:"yassine",name:"Yassine",age:27,city:"Tanger",
-gender:"Hommes",
-bio:"Voyages et football.",
-img:"https://images.unsplash.com/photo-1506794778202-cad84cf45f1d?auto=format&fit=crop&w=600&q=80"
-}
-];
-
-/* 3. Notifications */
-
-function notice(message,type="success"){
-const n=$("notice");
-n.textContent=message;
-n.className=type;
-}
-
-function clearNotice(){
-$("notice").className="hidden";
-$("notice").textContent="";
-}
-
+function notice(message,type="success"){const n=$("notice");n.textContent=message;n.className=type;}
+function clearNotice(){$("notice").className="hidden";$("notice").textContent="";}
 function friendlyError(e){
-const m=e?.message||"Une erreur est survenue.";
-
-if(/invalid login credentials/i.test(m))
-return "E-mail ou mot de passe incorrect.";
-
-if(/email not confirmed/i.test(m))
-return "Confirmez votre adresse e-mail.";
-
-if(/user already registered/i.test(m))
-return "Cette adresse e-mail existe déjà.";
-
-if(/row-level security|permission denied/i.test(m))
-return "Accès refusé. Vérifiez les politiques RLS.";
-
-if(/bucket not found/i.test(m))
-return "Créez le bucket avatars dans Supabase Storage.";
-
-if(/column .* does not exist|could not find the .* column/i.test(m))
-return "Une colonne manque dans la table profiles.";
-
-if(/failed to fetch|networkerror|load failed/i.test(m))
-return "Connexion impossible. Vérifiez Internet.";
-
-return m;
+  const m=e?.message||"Une erreur est survenue.";
+  if(/invalid login credentials/i.test(m))return "E-mail ou mot de passe incorrect.";
+  if(/email not confirmed/i.test(m))return "Confirmez votre adresse e-mail depuis votre boîte mail.";
+  if(/user already registered/i.test(m))return "Cette adresse e-mail existe déjà.";
+  if(/row-level security|permission denied/i.test(m))return "Accès refusé. Vérifiez les politiques RLS avec le fichier SQL.";
+  if(/bucket not found/i.test(m))return "Le bucket avatars n'existe pas. Exécutez le fichier SQL.";
+  if(/failed to fetch|networkerror|load failed/i.test(m))return "Connexion impossible. Vérifiez Internet.";
+  return m;
 }
-
-/* 4. Local data */
-
-function storageKey(type){
-return currentUser
-? "lovely_"+type+"_"+currentUser.id
-: null;
-}
-
-function saveLocalData(){
-if(!currentUser)return;
-
-localStorage.setItem(
-storageKey("likes"),JSON.stringify([...likedIds])
-);
-
-localStorage.setItem(
-storageKey("passed"),JSON.stringify([...passedIds])
-);
-
-localStorage.setItem(
-storageKey("chats"),JSON.stringify(chats)
-);
-}
-
-function loadLocalData(){
-if(!currentUser)return;
-
-try{
-likedIds=new Set(
-JSON.parse(localStorage.getItem(storageKey("likes"))||"[]")
-);
-
-passedIds=new Set(
-JSON.parse(localStorage.getItem(storageKey("passed"))||"[]")
-);
-
-const saved=localStorage.getItem(storageKey("chats"));
-
-chats=saved?JSON.parse(saved):{
-sara:[{text:"Salut ! Ça va ? 😊",mine:false}],
-lina:[{text:"Ravie de faire ta connaissance !",mine:false}],
-imane:[{text:"Tu aimes le cinéma ?",mine:false}]
-};
-
-}catch(e){
-likedIds=new Set();
-passedIds=new Set();
-chats={};
-}
-}
-
-function clearLocalData(){
-if(!currentUser)return;
-
-["likes","passed","chats"].forEach(type=>{
-localStorage.removeItem(storageKey(type));
-});
-
-likedIds.clear();
-passedIds.clear();
-chats={};
-}
-
-/* 5. Authentication interface */
-
+function escapeHTML(value=""){return String(value).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));}
 function setMode(next){
-mode=next;
-
-const signup=mode==="signup";
-
-$("authTitle").textContent=
-signup?"Créer un compte":"Connexion";
-
-$("authSubtitle").textContent=
-signup
-?"Rejoignez Lovely et créez votre profil."
-:"Connectez-vous pour retrouver votre profil.";
-
-$("signupFields").classList.toggle("hidden",!signup);
-$("name").required=signup;
-$("age").required=signup;
-
-$("password").autocomplete=
-signup?"new-password":"current-password";
-
-$("authSubmit").textContent=
-signup?"Créer mon compte":"Se connecter";
-
-$("switchText").textContent=
-signup
-?"Vous avez déjà un compte ?"
-:"Vous n'avez pas de compte ?";
-
-$("switchMode").textContent=
-signup?"Se connecter":"Créer un compte";
+  mode=next;const signup=mode==="signup";
+  $("authTitle").textContent=signup?"Créer un compte":"Connexion";
+  $("authSubtitle").textContent=signup?"Rejoignez Lovely et créez votre profil.":"Connectez-vous pour retrouver votre profil.";
+  $("signupFields").classList.toggle("hidden",!signup);$("name").required=signup;$("age").required=signup;
+  $("password").autocomplete=signup?"new-password":"current-password";
+  $("authSubmit").textContent=signup?"Créer mon compte":"Se connecter";
+  $("switchText").textContent=signup?"Vous avez déjà un compte ?":"Vous n'avez pas de compte ?";
+  $("switchMode").textContent=signup?"Se connecter":"Créer un compte";
 }
+$("switchMode").addEventListener("click",()=>setMode(mode==="signup"?"login":"signup"));
 
-$("switchMode").addEventListener("click",()=>{
-setMode(mode==="signup"?"login":"signup");
+async function signOut(){await db.auth.signOut();if(messageChannel)await db.removeChannel(messageChannel);if(notificationChannel)await db.removeChannel(notificationChannel);currentUser=null;myProfile=null;$("app").classList.add("hidden");$("authCard").classList.remove("hidden");$("logout").classList.add("hidden");$("headerName").textContent="Bienvenue";$("headerAvatar").src=DEFAULT_AVATAR;clearNotice();}
+$("logout").addEventListener("click",signOut);$("profileLogout").addEventListener("click",signOut);
+
+$("forgot").addEventListener("click",async()=>{
+  const email=$("email").value.trim();if(!email){notice("Entrez votre adresse e-mail d'abord.","error");return;}
+  const {error}=await db.auth.resetPasswordForEmail(email,{redirectTo:location.href});
+  if(error)notice(friendlyError(error),"error");else notice("Lien de réinitialisation envoyé si cette adresse existe.");
 });
-
-/* 6. Navigation */
-
-function showView(view){
-
-["discover","likes","messages","profile"].forEach(v=>{
-$(v+"View").classList.toggle("hidden",v!==view);
-});
-
-document.querySelectorAll(".navbtn").forEach(b=>{
-b.classList.toggle("active",b.dataset.view===view);
-});
-
-if(view==="likes")renderLikes();
-if(view==="messages")renderChats();
-}
-
-document.querySelectorAll(".navbtn").forEach(b=>{
-b.addEventListener("click",()=>showView(b.dataset.view));
-});
-
-/* 7. Profile cards */
-
-function personCard(p){
-return `
-<article class="person">
-<img src="${p.img}" alt="Photo de ${p.name}" loading="lazy">
-
-<div class="person-info">
-<h3>${p.name}, ${p.age}</h3>
-<div class="meta">⌖ ${p.city}</div>
-<p class="meta">${p.bio}</p>
-
-<div class="actions">
-<button class="round"
-data-pass="${p.id}" aria-label="Passer">×</button>
-
-<button class="round like ${likedIds.has(p.id)?"liked":""}"
-data-like="${p.id}" aria-label="Aimer">
-${likedIds.has(p.id)?"♥":"♡"}
-</button>
-</div>
-</div>
-</article>`;
-}
-
-function bindCards(root){
-
-root.querySelectorAll("[data-like]").forEach(b=>{
-b.addEventListener("click",()=>{
-toggleLike(b.dataset.like);
-});
-});
-
-root.querySelectorAll("[data-pass]").forEach(b=>{
-b.addEventListener("click",()=>{
-passedIds.add(b.dataset.pass);
-saveLocalData();
-renderPeople();
-});
-});
-}
-
-function renderPeople(){
-
-const list=people.filter(p=>
-(filter==="Tous"||p.gender===filter)
-&&!passedIds.has(p.id)
-);
-
-$("profiles").innerHTML=list.length
-?list.map(personCard).join("")
-:"<p>Aucun profil disponible.</p>";
-
-bindCards($("profiles"));
-}
-
-function toggleLike(id){
-
-if(likedIds.has(id)){
-likedIds.delete(id);
-}else{
-likedIds.add(id);
-}
-
-saveLocalData();
-renderPeople();
-renderLikes();
-
-notice(
-likedIds.has(id)
-?"Profil ajouté à vos likes."
-:"Like retiré.",
-"info"
-);
-}
-
-function renderLikes(){
-
-const list=people.filter(p=>likedIds.has(p.id));
-
-$("likeProfiles").innerHTML=list.length
-?list.map(personCard).join("")
-:"<p>Vous n'avez pas encore aimé de profil.</p>";
-
-bindCards($("likeProfiles"));
-}
-
-document.querySelectorAll("[data-filter]").forEach(b=>{
-b.addEventListener("click",()=>{
-
-filter=b.dataset.filter;
-
-document.querySelectorAll("[data-filter]").forEach(x=>{
-x.classList.toggle("active",x===b);
-});
-
-renderPeople();
-});
-});
-
-/* 8. Demo conversations */
-
-function renderChats(){
-
-$("chatList").innerHTML=Object.keys(chats).map(id=>{
-
-const p=people.find(x=>x.id===id);
-if(!p)return "";
-
-return `
-<div class="chat-user ${id===selectedChat?"active":""}"
-data-chat="${id}">
-${p.name}<br>
-<small>${chats[id].slice(-1)[0]?.text||"Conversation"}</small>
-</div>`;
-
-}).join("");
-
-$("chatList").querySelectorAll("[data-chat]").forEach(b=>{
-b.addEventListener("click",()=>{
-selectChat(b.dataset.chat);
-});
-});
-
-const person=people.find(p=>p.id===selectedChat);
-
-$("chatTitle").textContent=
-person?person.name:"Choisissez une conversation";
-
-renderMessages();
-}
-
-function selectChat(id){
-selectedChat=id;
-renderChats();
-}
-
-function renderMessages(){
-
-$("chatMessages").innerHTML=
-(chats[selectedChat]||[]).map(m=>`
-<div class="bubble ${m.mine?"mine":""}">
-${String(m.text).replace(/[&<>"']/g,c=>({
-"&":"&amp;","<":"&lt;",">":"&gt;",
-'"':"&quot;","'":"&#39;"
-}[c]))}
-</div>
-`).join("");
-
-$("chatMessages").scrollTop=$("chatMessages").scrollHeight;
-}
-
-$("messageForm").addEventListener("submit",e=>{
-
-e.preventDefault();
-
-const message=$("messageInput").value.trim();
-
-if(!message)return;
-
-if(!chats[selectedChat]){
-notice("اختر محادثة أولاً.","info");
-return;
-}
-
-chats[selectedChat].push({
-text:message,
-mine:true
-});
-
-$("messageInput").value="";
-
-saveLocalData();
-renderChats();
-
-notice("تم حفظ رسالة تجريبية على هذا الجهاز.","info");
-});
-
-/* 9. Supabase profile */
-
-async function loadProfile(user){
-
-const {data,error}=await db
-.from("profiles")
-.select("id,name,age,bio,avatar_url")
-.eq("id",user.id)
-.maybeSingle();
-
-if(error)throw error;
-
-let p=data;
-
-if(!p){
-
-const md=user.user_metadata||{};
-
-const {data:created,error:ce}=await db
-.from("profiles")
-.insert({
-id:user.id,
-name:md.name||"",
-age:Number(md.age),
-bio:"",
-avatar_url:null
-})
-.select()
-.single();
-
-if(ce)throw ce;
-
-p=created;
-}
-
-$("profileName").value=p.name||"";
-$("profileAge").value=p.age||"";
-$("bio").value=p.bio||"";
-
-currentAvatar=p.avatar_url||null;
-
-$("avatarPreview").src=currentAvatar||DEFAULT_AVATAR;
-$("headerAvatar").src=currentAvatar||DEFAULT_AVATAR;
-
-$("headerName").textContent=p.name||user.email||"Lovely";
-$("signedInEmail").textContent=user.email||"";
-}
-
-/* 10. Session */
-
-async function renderSession(user){
-
-currentUser=user||null;
-
-$("authCard").classList.toggle("hidden",!!user);
-$("app").classList.toggle("hidden",!user);
-$("logout").classList.toggle("hidden",!user);
-
-if(!user)return;
-
-loadLocalData();
-
-try{
-
-await loadProfile(user);
-
-showView("discover");
-renderPeople();
-
-}catch(e){
-
-notice(
-"Impossible de charger le profil : "+friendlyError(e),
-"error"
-);
-
-showView("profile");
-}
-}
-
-/* 11. Signup and login */
 
 $("authForm").addEventListener("submit",async e=>{
-
-e.preventDefault();
-clearNotice();
-
-const btn=$("authSubmit");
-btn.disabled=true;
-
-try{
-
-if(mode==="signup"){
-
-const name=$("name").value.trim();
-const age=Number($("age").value);
-
-if(!name||!Number.isInteger(age)||age<18||age>100){
-throw new Error("L'inscription est réservée aux personnes âgées de 18 à 100 ans.");
-}
-
-const {data,error}=await db.auth.signUp({
-
-email:$("email").value.trim(),
-password:$("password").value,
-
-options:{
-data:{name,age}
-}
-
+  e.preventDefault();clearNotice();const btn=$("authSubmit");btn.disabled=true;
+  try{
+    const email=$("email").value.trim(),password=$("password").value;
+    if(mode==="signup"){
+      const name=$("name").value.trim(),age=Number($("age").value);
+      if(!name||!Number.isInteger(age)||age<18||age>100)throw new Error("L'inscription est réservée aux personnes âgées de 18 à 100 ans.");
+      const {data,error}=await db.auth.signUp({email,password,options:{data:{name,age}}});
+      if(error)throw error;
+      if(data.session){await startApp(data.user);}
+      else notice("Compte créé. Vérifiez votre e-mail pour confirmer l'inscription.","info");
+    }else{
+      const {data,error}=await db.auth.signInWithPassword({email,password});
+      if(error)throw error;await startApp(data.user);
+    }
+  }catch(err){notice(friendlyError(err),"error");}
+  finally{btn.disabled=false;}
 });
 
-if(error)throw error;
+async function startApp(user){
+  currentUser=user;$("authCard").classList.add("hidden");$("app").classList.remove("hidden");$("logout").classList.remove("hidden");
+  $("signedInEmail").textContent=user.email||"";
+  try{
+    await loadMyProfile();
+    await refreshData();
+    showView("discover");
+    subscribeRealtime();
+  }catch(e){notice("Impossible de charger le compte : "+friendlyError(e),"error");}
+}
+async function loadMyProfile(){
+  const {data,error}=await db.from("profiles").select("*").eq("id",currentUser.id).maybeSingle();
+  if(error)throw error;
+  if(!data){
+    const meta=currentUser.user_metadata||{};
+    const {data:created,error:insertError}=await db.from("profiles").insert({
+      id:currentUser.id,name:meta.name||"",age:Number(meta.age)||18,bio:"",city:"",gender:"",avatar_url:null
+    }).select().single();
+    if(insertError)throw insertError;myProfile=created;
+  }else myProfile=data;
+  fillProfile();
+}
+function fillProfile(){
+  $("profileName").value=myProfile.name||"";$("profileAge").value=myProfile.age||18;
+  $("profileCity").value=myProfile.city||"";$("profileGender").value=myProfile.gender||"";
+  $("bio").value=myProfile.bio||"";$("avatarPreview").src=myProfile.avatar_url||DEFAULT_AVATAR;
+  $("headerAvatar").src=myProfile.avatar_url||DEFAULT_AVATAR;$("headerName").textContent=myProfile.name||currentUser.email||"Lovely";
+}
+async function refreshData(){
+  const [profilesResult,likesResult,matchesResult]=await Promise.all([
+    db.from("profiles").select("id,name,age,city,gender,bio,avatar_url,created_at").neq("id",currentUser.id).order("created_at",{ascending:false}),
+    db.from("likes").select("liked_id").eq("liker_id",currentUser.id),
+    db.from("matches").select("id,user1,user2,created_at").or(`user1.eq.${currentUser.id},user2.eq.${currentUser.id}`).order("created_at",{ascending:false})
+  ]);
+  if(profilesResult.error)throw profilesResult.error;if(likesResult.error)throw likesResult.error;if(matchesResult.error)throw matchesResult.error;
+  people=profilesResult.data||[];likes=(likesResult.data||[]).map(x=>x.liked_id);matches=matchesResult.data||[];
+  populateCities();renderPeople();renderLikes();renderMatches();updateNotificationCount();
+}
+function populateCities(){
+  const select=$("cityFilter"),old=select.value;const cities=[...new Set(people.map(p=>p.city).filter(Boolean))].sort();
+  select.innerHTML='<option value="">Toutes les villes</option>'+cities.map(c=>`<option value="${escapeHTML(c)}">${escapeHTML(c)}</option>`).join("");
+  select.value=cities.includes(old)?old:"";
+}
+function profileCard(p){
+  const liked=likes.includes(p.id);
+  return `<article class="person"><img src="${escapeHTML(p.avatar_url||DEFAULT_AVATAR)}" alt="Photo de ${escapeHTML(p.name)}" loading="lazy">
+    <div class="person-info"><h3>${escapeHTML(p.name||"Membre")}${p.age?", "+Number(p.age):""}</h3>
+    <div class="meta">⌖ ${escapeHTML(p.city||"Ville non renseignée")}</div>
+    <p class="meta">${escapeHTML(p.bio||"Pas encore de description.")}</p>
+    <div class="actions"><button class="round like ${liked?"liked":""}" data-like="${escapeHTML(p.id)}" aria-label="Aimer">${liked?"♥":"♡"}</button></div></div></article>`;
+}
+function bindLikeButtons(root){
+  root.querySelectorAll("[data-like]").forEach(btn=>btn.addEventListener("click",()=>toggleLike(btn.dataset.like,btn)));
+}
+function filteredPeople(){
+  const city=$("cityFilter").value,min=Number($("minAge").value)||18,max=Number($("maxAge").value)||100;
+  return people.filter(p=>(activeFilter==="Tous"||p.gender===activeFilter)&&(!city||p.city===city)&&Number(p.age)>=min&&Number(p.age)<=max);
+}
+function renderPeople(){
+  const list=filteredPeople();$("profiles").innerHTML=list.length?list.map(profileCard).join(""):'<div class="empty">Aucun profil ne correspond à votre recherche.</div>';
+  bindLikeButtons($("profiles"));
+}
+async function toggleLike(id,btn){
+  btn.disabled=true;
+  try{
+    if(likes.includes(id)){
+      const {error}=await db.from("likes").delete().eq("liker_id",currentUser.id).eq("liked_id",id);if(error)throw error;
+      likes=likes.filter(x=>x!==id);notice("Like retiré.","info");
+    }else{
+      const {error}=await db.from("likes").insert({liker_id:currentUser.id,liked_id:id});if(error)throw error;
+      likes.push(id);notice("Like envoyé ! Si cette personne vous aime aussi, vous aurez un Match.");
+    }
+    await refreshData();
+  }catch(e){notice(friendlyError(e),"error");}finally{btn.disabled=false;}
+}
+function renderLikes(){
+  const likedProfiles=people.filter(p=>likes.includes(p.id));
+  $("likeProfiles").innerHTML=likedProfiles.length?likedProfiles.map(profileCard).join(""):'<div class="empty">Vous n’avez pas encore aimé de profil.</div>';
+  bindLikeButtons($("likeProfiles"));
+}
+function matchedUserId(m){return m.user1===currentUser.id?m.user2:m.user1;}
+function renderMatches(){
+  const ids=matches.map(m=>matchedUserId(m));const list=people.filter(p=>ids.includes(p.id));
+  $("matchProfiles").innerHTML=list.length?list.map(p=>`<article class="person"><img src="${escapeHTML(p.avatar_url||DEFAULT_AVATAR)}" alt=""><div class="person-info"><h3>${escapeHTML(p.name||"Membre")}</h3><span class="badge">💕 Match</span><button class="primary full" data-open-chat="${escapeHTML(p.id)}">Envoyer un message</button></div></article>`).join(""):'<div class="empty">Pas encore de Match. Continuez à découvrir des profils !</div>';
+  $("matchProfiles").querySelectorAll("[data-open-chat]").forEach(b=>b.addEventListener("click",()=>{selectedChat=b.dataset.openChat;showView("messages");loadChatList();loadMessages();}));
+}
+document.querySelectorAll("[data-filter]").forEach(b=>b.addEventListener("click",()=>{
+  activeFilter=b.dataset.filter;document.querySelectorAll("[data-filter]").forEach(x=>x.classList.toggle("active",x===b));renderPeople();
+}));
+["cityFilter","minAge","maxAge"].forEach(id=>$(id).addEventListener("input",renderPeople));
 
-if(data.session){
+function showView(view){
+  ["discover","likes","matches","messages","notifications","profile"].forEach(v=>$(v+"View").classList.toggle("hidden",v!==view));
+  document.querySelectorAll(".navbtn").forEach(b=>b.classList.toggle("active",b.dataset.view===view));
+  if(view==="messages")loadChatList();
+  if(view==="notifications")loadNotifications();
+}
+document.querySelectorAll(".navbtn").forEach(b=>b.addEventListener("click",()=>showView(b.dataset.view)));
 
-await renderSession(data.user);
-n
+async function loadChatList(){
+  const ids=matches.map(m=>matchedUserId(m));const list=people.filter(p=>ids.includes(p.id));
+  $("chatList").innerHTML=list.length?list.map(p=>`<div class="chat-user ${selectedChat===p.id?"active":""}" data-chat="${escapeHTML(p.id)}">${escapeHTML(p.name||"Membre")}<br><small>Ouvrir la conversation</small></div>`).join(""):'<div class="hint">Vos conversations apparaîtront après un Match.</div>';
+  $("chatList").querySelectorAll("[data-chat]").forEach(b=>b.addEventListener("click",()=>{selectedChat=b.dataset.chat;loadChatList();loadMessages();}));
+  if(!selectedChat&&list.length)selectedChat=list[0].id;
+  const selected=list.find(p=>p.id===selectedChat);$("chatTitle").textContent=selected?selected.name:"Choisissez une conversation";
+  if(selected)await loadMessages();else $("chatMessages").innerHTML="";
+}
+async function loadMessages(){
+  if(!selectedChat)return;
+  const {data,error}=await db.from("messages").select("id,sender_id,receiver_id,body,created_at").or(
+    `and(sender_id.eq.${currentUser.id},receiver_id.eq.${selectedChat}),and(sender_id.eq.${selectedChat},receiver_id.eq.${currentUser.id})`
+  ).order("created_at",{ascending:true}).limit(200);
+  if(error){notice(friendlyError(error),"error");return;}
+  $("chatMessages").innerHTML=(data||[]).map(m=>`<div class="bubble ${m.sender_id===currentUser.id?"mine":""}">${escapeHTML(m.body)}</div>`).join("");
+  $("chatMessages").scrollTop=$("chatMessages").scrollHeight;
+  await db.from("messages").update({read_at:new Date().toISOString()}).eq("sender_id",selectedChat).eq("receiver_id",currentUser.id).is("read_at",null);
+}
+$("messageForm").addEventListener("submit",async e=>{
+  e.preventDefault();const body=$("messageInput").value.trim();if(!body||!selectedChat)return;
+  if(!matches.some(m=>[m.user1,m.user2].includes(selectedChat))){notice("Vous devez avoir un Match pour envoyer un message.","error");return;}
+  const btn=e.submitter; if(btn)btn.disabled=true;
+  try{
+    const {error}=await db.from("messages").insert({sender_id:currentUser.id,receiver_id:selectedChat,body});
+    if(error)throw error;$("messageInput").value="";await loadMessages();
+  }catch(err){notice(friendlyError(err),"error");}finally{if(btn)btn.disabled=false;}
+});
+async function loadNotifications(){
+  const {data,error}=await db.from("notifications").select("id,type,content,created_at,is_read").eq("user_id",currentUser.id).order("created_at",{ascending:false}).limit(50);
+  if(error){notice(friendlyError(error),"error");return;}
+  $("notificationList").innerHTML=(data||[]).length?(data||[]).map(n=>`<div class="card"><span class="badge">${n.is_read?"Lue":"Nouvelle"}</span><p>${escapeHTML(n.content)}</p><small class="meta">${new Date(n.created_at).toLocaleString("fr-FR")}</small></div>`).join(""):'<div class="empty">Aucune notification pour le moment.</div>';
+  const unread=(data||[]).filter(n=>!n.is_read).map(n=>n.id);
+  if(unread.length)await db.from("notifications").update({is_read:true}).in("id",unread);
+  updateNotificationCount();
+}
+async function updateNotificationCount(){
+  const {count,error}=await db.from("notifications").select("id",{count:"exact",head:true}).eq("user_id",currentUser.id).eq("is_read",false);
+  if(!error)$("notifCount").textContent=String(count||0);
+}
+function subscribeRealtime(){
+  if(messageChannel)db.removeChannel(messageChannel);if(notificationChannel)db.removeChannel(notificationChannel);
+  messageChannel=db.channel("lovely-messages-"+currentUser.id)
+    .on("postgres_changes",{event:"INSERT",schema:"public",table:"messages",filter:"receiver_id=eq."+currentUser.id},payload=>{
+      if(selectedChat===payload.new.sender_id)loadMessages();else notice("Vous avez reçu un nouveau message.","info");
+    }).subscribe();
+  notificationChannel=db.channel("lovely-notifications-"+currentUser.id)
+    .on("postgres_changes",{event:"INSERT",schema:"public",table:"notifications",filter:"user_id=eq."+currentUser.id},()=>{
+      updateNotificationCount();notice("Vous avez une nouvelle notification.","info");
+    }).subscribe();
+}
+$("profileForm").addEventListener("submit",async e=>{
+  e.preventDefault();clearNotice();const btn=$("saveProfile");btn.disabled=true;
+  try{
+    const name=$("profileName").value.trim(),age=Number($("profileAge").value);
+    if(!name||!Number.isInteger(age)||age<18||age>100)throw new Error("Âge invalide. Vous devez avoir au moins 18 ans.");
+    let avatar_url=myProfile.avatar_url||null;const file=$("avatarFile").files[0];
+    if(file){
+      if(file.size>3*1024*1024)throw new Error("La photo ne doit pas dépasser 3 Mo.");
+      if(!["image/jpeg","image/png","image/webp"].includes(file.type))throw new Error("Format accepté : JPG, PNG ou WebP.");
+      const ext=file.type==="image/png"?"png":file.type==="image/webp"?"webp":"jpg";
+      const path=`${currentUser.id}/${Date.now()}.${ext}`;
+      const {error:uploadError}=await db.storage.from(AVATAR_BUCKET).upload(path,file,{upsert:true,contentType:file.type});
+      if(uploadError)throw uploadError;
+      const {data:urlData}=db.storage.from(AVATAR_BUCKET).getPublicUrl(path);avatar_url=urlData.publicUrl;
+    }
+    const updates={id:currentUser.id,name,age,city:$("profileCity").value.trim(),gender:$("profileGender").value,bio:$("bio").value.trim(),avatar_url,updated_at:new Date().toISOString()};
+    const {data,error}=await db.from("profiles").upsert(updates).select().single();if(error)throw error;
+    myProfile=data;fillProfile();await refreshData();$("avatarFile").value="";notice("Votre profil a été enregistré.");
+  }catch(err){notice(friendlyError(err),"error");}finally{btn.disabled=false;}
+});
+
+db.auth.onAuthStateChange((event,session)=>{
+  if(event==="SIGNED_IN"&&session?.user&&currentUser?.id!==session.user.id){setTimeout(()=>startApp(session.user),0);}
+  if(event==="SIGNED_OUT"){currentUser=null;}
+});
+(async()=>{
+  const {data,error}=await db.auth.getSession();
+  if(error){notice(friendlyError(error),"error");return;}
+  if(data.session)await startApp(data.session.user);
+})();
+</script>
+</body>
+</html>
