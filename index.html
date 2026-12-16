@@ -2,7 +2,14 @@
 <html lang="fr">
 <head>
 <meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-<meta name="theme-color" content="#ec4899"><link rel="manifest" href="./manifest.json"><title>LOVELY ❤️ - Rencontres</title>
+<meta name="theme-color" content="#ec4899"><link rel="manifest" href="./manifest.json"><script>
+if ("serviceWorker" in navigator) {
+  window.addEventListener("load", () => {
+    navigator.serviceWorker.register("./service-worker.js")
+      .catch(error => console.error("Service Worker:", error));
+  });
+}
+</script><title>LOVELY ❤️ - Rencontres</title>
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
 <style>
 :root{--pink:#ec4899;--dark:#db2777;--text:#342330;--muted:#806b79;--border:#f1dce7}
