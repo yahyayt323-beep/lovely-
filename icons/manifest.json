@@ -1,0 +1,22 @@
+
+{
+  "id": "./",
+  "name": "LOVELY - Rencontres",
+  "short_name": "LOVELY",
+  "description": "Faites de belles rencontres sur LOVELY.",
+  "lang": "fr",
+  "start_url": "./",
+  "scope": "./",
+  "display": "standalone",
+  "orientation": "portrait",
+  "background_color": "#fff3f8",
+  "theme_color": "#ec4899",
+  "icons": [
+    {
+      "src": "./icons/icon.svg",
+      "sizes": "any",
+      "type": "image/svg+xml",
+      "purpose": "any"
+    }
+  ]
+}
