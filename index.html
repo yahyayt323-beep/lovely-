@@ -67,12 +67,32 @@ function esc(v=""){return String(v).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt
 function friendlyError(e){let m=e?.message||"Une erreur est survenue.";if(/invalid login credentials/i.test(m))return"E-mail ou mot de passe incorrect.";if(/email not confirmed/i.test(m))return"Confirmez votre e-mail.";if(/row-level security|permission denied/i.test(m))return"Accès refusé : vérifiez les politiques RLS.";if(/bucket not found/i.test(m))return"Le bucket avatars manque. Exécutez le SQL.";if(/does not exist|schema cache/i.test(m))return"Une table ou colonne manque. Exécutez le fichier SQL LOVELY puis rechargez.";return m}
 function setMode(m){mode=m;let s=m==="signup";$("authTitle").textContent=s?"Créer un compte":"Connexion";$("authSubtitle").textContent=s?"Rejoignez Lovely et créez votre profil.":"Connectez-vous pour retrouver votre profil.";$("signupFields").classList.toggle("hidden",!s);$("name").required=s;$("age").required=s;$("authSubmit").textContent=s?"Créer mon compte":"Se connecter";$("switchText").textContent=s?"Vous avez déjà un compte ?":"Vous n'avez pas de compte ?";$("switchMode").textContent=s?"Se connecter":"Créer un compte"}
 $("switchMode").onclick=()=>setMode(mode==="signup"?"login":"signup");
-async function cleanChannels(){for(const c of channels)await db.removeChannel(c);channels=[]}
+async function cleanChannels(){
+ const old=channels.slice();channels=[];
+ for(const c of old){try{await db.removeChannel(c)}catch(err){console.warn("Realtime cleanup:",err)}}
+}
 async function signOut(){await db.auth.signOut();await cleanChannels();currentUser=null;myProfile=null;$("app").classList.add("hidden");$("authCard").classList.remove("hidden");$("logout").classList.add("hidden");$("headerName").textContent="Bienvenue";$("headerAvatar").src=DEFAULT_AVATAR;clearNotice()}
 $("logout").onclick=$("profileLogout").onclick=signOut;
 $("forgot").onclick=async()=>{let email=$("email").value.trim();if(!email)return notice("Entrez votre adresse e-mail.","error");let{error}=await db.auth.resetPasswordForEmail(email,{redirectTo:location.href});notice(error?friendlyError(error):"Lien de réinitialisation envoyé.")};
 $("authForm").onsubmit=async e=>{e.preventDefault();let b=$("authSubmit");b.disabled=true;try{let email=$("email").value.trim(),password=$("password").value;if(mode==="signup"){let name=$("name").value.trim(),age=Number($("age").value);if(!name||!Number.isInteger(age)||age<18||age>100)throw Error("L'inscription est réservée aux personnes âgées de 18 à 100 ans.");let{data,error}=await db.auth.signUp({email,password,options:{data:{name,age}}});if(error)throw error;if(data.session)await startApp(data.user);else notice("Compte créé. Confirmez votre adresse e-mail.","info")}else{let{data,error}=await db.auth.signInWithPassword({email,password});if(error)throw error;await startApp(data.user)}}catch(err){notice(friendlyError(err),"error")}finally{b.disabled=false}};
-async function startApp(user){currentUser=user;$("authCard").classList.add("hidden");$("app").classList.remove("hidden");$("logout").classList.remove("hidden");$("signedInEmail").textContent=user.email||"";try{await loadMyProfile();await refreshData();showView("discover");subscribeRealtime()}catch(e){notice("Impossible de charger le compte : "+friendlyError(e),"error")}}
+let startingUserId=null;
+async function startApp(user){
+ if(!user)return;
+ if(startingUserId===user.id && currentUser?.id===user.id && !$("app").classList.contains("hidden"))return;
+ startingUserId=user.id;
+ currentUser=user;
+ $("authCard").classList.add("hidden");$("app").classList.remove("hidden");$("logout").classList.remove("hidden");$("signedInEmail").textContent=user.email||"";
+ try{
+   await loadMyProfile();
+   await refreshData();
+   showView("discover");
+   await subscribeRealtime();
+ }catch(e){
+   notice("Impossible de charger le compte : "+friendlyError(e),"error");
+ }finally{
+   startingUserId=null;
+ }
+}
 async function loadMyProfile(){let{data,error}=await db.from("profiles").select("*").eq("id",currentUser.id).maybeSingle();if(error)throw error;if(!data){let m=currentUser.user_metadata||{};let{data:d,error:er}=await db.from("profiles").upsert({id:currentUser.id,name:m.name||"",display_name:m.name||"",age:Number(m.age)||18,bio:"",city:"",gender:""}, {onConflict:"id"}).select().single();if(er)throw er;myProfile=d}else myProfile=data;fillProfile()}
 function fillProfile(){let p=myProfile;$("profileName").value=p.name||p.display_name||"";$("profileAge").value=p.age||18;$("profileCity").value=p.city||"";$("profileGender").value=p.gender||"";$("bio").value=p.bio||"";$("avatarPreview").src=p.avatar_url||DEFAULT_AVATAR;$("headerAvatar").src=p.avatar_url||DEFAULT_AVATAR;$("headerName").textContent=p.name||p.display_name||currentUser.email||"Lovely"}
 async function refreshData(){
@@ -112,7 +132,26 @@ async function loadNotifications(){let{data,error}=await db.from("notifications"
 async function updateNotificationCount(){let{count,error}=await db.from("notifications").select("id",{count:"exact",head:true}).eq("user_id",currentUser.id).eq("is_read",false);if(!error)$("notifCount").textContent=String(count||0)}
 async function blockUser(id){if(!confirm("Bloquer ce membre ?"))return;try{let{error}=await db.from("blocks").upsert({blocker_id:currentUser.id,blocked_id:id},{onConflict:"blocker_id,blocked_id"});if(error)throw error;people=people.filter(p=>p.id!==id);renderPeople();notice("Membre bloqué.","info")}catch(e){notice(friendlyError(e),"error")}}
 async function reportUser(id){let reason=prompt("Pourquoi souhaitez-vous signaler ce profil ?");if(!reason)return;try{let{error}=await db.from("reports").insert({reporter_id:currentUser.id,reported_id:id,reason:reason.slice(0,1000)});if(error)throw error;notice("Signalement envoyé. Merci.")}catch(e){notice(friendlyError(e),"error")}}
-function subscribeRealtime(){cleanChannels();let m=db.channel("lovely-msg-"+currentUser.id).on("postgres_changes",{event:"INSERT",schema:"public",table:"messages"},p=>{if(selectedConversation&&p.new.conversation_id===selectedConversation)loadMessages()}).subscribe();let n=db.channel("lovely-notif-"+currentUser.id).on("postgres_changes",{event:"INSERT",schema:"public",table:"notifications",filter:"user_id=eq."+currentUser.id},()=>{updateNotificationCount();notice("Nouvelle notification.","info")}).subscribe();channels=[m,n]}
+async function subscribeRealtime(){
+ // Supprime les anciens canaux AVANT d'enregistrer les nouveaux callbacks.
+ await cleanChannels();
+ if(!currentUser)return;
+ // Noms uniques pour éviter de récupérer un canal déjà abonné.
+ const suffix=currentUser.id+"-"+Date.now();
+ const msgChannel=db.channel("lovely-msg-"+suffix);
+ msgChannel.on("postgres_changes",{event:"INSERT",schema:"public",table:"messages"},payload=>{
+   if(selectedConversation && payload.new.conversation_id===selectedConversation)loadMessages();
+ });
+ const notifChannel=db.channel("lovely-notif-"+suffix);
+ notifChannel.on("postgres_changes",{event:"INSERT",schema:"public",table:"notifications",filter:"user_id=eq."+currentUser.id},()=>{
+   updateNotificationCount();
+   notice("Nouvelle notification.","info");
+ });
+ channels=[msgChannel,notifChannel];
+ await Promise.all(channels.map(ch=>new Promise(resolve=>{
+   ch.subscribe((status)=>{ if(status==="SUBSCRIBED" || status==="CHANNEL_ERROR" || status==="TIMED_OUT" || status==="CLOSED")resolve(); });
+ })));
+}
 $("profileForm").onsubmit=async e=>{e.preventDefault();let b=$("saveProfile");b.disabled=true;try{let name=$("profileName").value.trim(),age=Number($("profileAge").value);if(!name||!Number.isInteger(age)||age<18||age>100)throw Error("Âge invalide.");let avatar_url=myProfile.avatar_url||null,file=$("avatarFile").files[0];if(file){if(file.size>3*1024*1024)throw Error("Photo maximum 3 Mo.");if(!["image/jpeg","image/png","image/webp"].includes(file.type))throw Error("Format JPG, PNG ou WebP.");let ext=file.type==="image/png"?"png":file.type==="image/webp"?"webp":"jpg",path=`${currentUser.id}/${Date.now()}.${ext}`;let{error}=await db.storage.from("avatars").upload(path,file,{upsert:true,contentType:file.type});if(error)throw error;avatar_url=db.storage.from("avatars").getPublicUrl(path).data.publicUrl}
 let updates={id:currentUser.id,name,display_name:name,age,city:$("profileCity").value.trim(),gender:$("profileGender").value,bio:$("bio").value.trim(),avatar_url,updated_at:new Date().toISOString()};let{data,error}=await db.from("profiles").upsert(updates,{onConflict:"id"}).select().single();if(error)throw error;myProfile=data;fillProfile();await refreshData();$("avatarFile").value="";notice("Profil enregistré.")}catch(err){notice(friendlyError(err),"error")}finally{b.disabled=false}};
 db.auth.onAuthStateChange((event,session)=>{if(event==="SIGNED_IN"&&session?.user&&currentUser?.id!==session.user.id)setTimeout(()=>startApp(session.user),0);if(event==="SIGNED_OUT")currentUser=null});
